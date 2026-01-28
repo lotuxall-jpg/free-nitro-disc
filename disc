@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Claiming Nitro...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      background: #0b0f19;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .box {
+      background: #111827;
+      padding: 40px;
+      border-radius: 14px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 0 40px rgba(99,102,241,0.4);
+    }
+
+    h1 {
+      color: #6366f1;
+    }
+
+    .bar {
+      background: #1f2933;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .fill {
+      height: 14px;
+      width: 0%;
+      background: #6366f1;
+      animation: load 3s forwards;
+    }
+
+    @keyframes load {
+      to { width: 100%; }
+    }
+
+    .hidden { display: none; }
+
+    /* Screen shake */
+    .shake {
+      animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+      0% { transform: translate(0); }
+      25% { transform: translate(-10px, 8px); }
+      50% { transform: translate(10px, -8px); }
+      75% { transform: translate(-8px, -10px); }
+      100% { transform: translate(0); }
+    }
+
+    /* Tap overlay */
+    #tap {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.6);
+      z-index: 10;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TAP TO ENABLE SOUND -->
+  <div id="tap">Tap to continue</div>
+
+  <!-- LOADING -->
+  <div class="box" id="loading">
+    <h1>Claiming Nitro…</h1>
+    <p>Verifying reward…</p>
+    <div class="bar"><div class="fill"></div></div>
+  </div>
+
+  <!-- REVEAL -->
+  <div class="box hidden" id="reveal">
+    <h1>💀 YOU JUST GOT<br>FREE NITRO GRABBED</h1>
+  </div>
+
+  <!-- SOUND -->
+  <audio id="sound">
+    <source src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.mp3">
+  </audio>
+
+  <script>
+    const tap = document.getElementById("tap");
+    const sound = document.getElementById("sound");
+
+    tap.addEventListener("click", () => {
+      tap.remove();
+
+      // Start loading vibrations
+      if (navigator.vibrate) {
+        navigator.vibrate(100);
+      }
+
+      // Reveal after loading
+      setTimeout(() => {
+        document.getElementById("loading").classList.add("hidden");
+        document.getElementById("reveal").classList.remove("hidden");
+
+        document.body.classList.add("shake");
+        setTimeout(() => document.body.classList.remove("shake"), 500);
+
+        if (navigator.vibrate) {
+          navigator.vibrate([300, 150, 300]);
+        }
+
+        // Play loud sound (now allowed)
+        sound.volume = 1;
+        sound.play();
+
+        // Redirect after 3 seconds
+        setTimeout(() => {
+          window.location.href = "https://www.youtube.com";
+        }, 3000);
+
+      }, 3000);
+    });
+  </script>
+
+</body>
+</html>
